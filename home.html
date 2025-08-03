@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YADHRA - Wedding Decor & Event Management</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#9d4edd", secondary: "#f8a4d8" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"/>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"/>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"/>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"/>
+    <style>
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+      body {
+      font-family: 'Montserrat', sans-serif;
+      }
+      .heading {
+      font-family: 'Playfair Display', serif;
+      }
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+      }
+      .custom-checkbox {
+      position: relative;
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+      }
+      .custom-checkbox input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      }
+      .checkmark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 20px;
+      width: 20px;
+      background-color: #fff;
+      border: 2px solid #e5e7eb;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      }
+      .custom-checkbox input:checked ~ .checkmark {
+      background-color: #9d4edd;
+      border-color: #9d4edd;
+      }
+      .checkmark:after {
+      content: "";
+      position: absolute;
+      display: none;
+      }
+      .custom-checkbox input:checked ~ .checkmark:after {
+      display: block;
+      }
+      .custom-checkbox .checkmark:after {
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      }
+      .custom-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 24px;
+      }
+      .custom-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      }
+      .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #e5e7eb;
+      transition: .4s;
+      border-radius: 24px;
+      }
+      .switch-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+      }
+      input:checked + .switch-slider {
+      background-color: #9d4edd;
+      }
+      input:checked + .switch-slider:before {
+      transform: translateX(24px);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <div
+        class="container mx-auto px-4 py-3 flex items-center justify-between"
+      >
+        <div class="flex items-center">
+          <a href="#" class="text-3xl font-['Pacifico'] text-primary"
+            >Yadhra</a
+          >
+        </div>
+        <nav class="hidden md:flex items-center space-x-8">
+          <a
+            href="#"
+            class="text-gray-900 font-medium hover:text-primary transition-colors"
+            >Home</a
+          >
+          <a href="services.html" class="text-gray-600 hover:text-primary transition-colors"
+            >Services</a
+          >
+        </nav>
+        <div class="flex items-center space-x-4">
+          <div class="hidden md:flex items-center space-x-2">
+            
+          </div>
+          <button
+            class="md:hidden w-10 h-10 flex items-center justify-center text-gray-700"
+            id="mobile-menu-button"
+          >
+            <i class="ri-menu-line ri-lg"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div
+        class="md:hidden hidden bg-white shadow-lg absolute w-full"
+        id="mobile-menu"
+      >
+        <div class="px-4 py-3 space-y-3">
+          <a href="home.html" class="block py-2 text-gray-900 font-medium">Home</a>
+          <a href="services.html" class="block py-2 text-gray-600">Services</a>
+          <div class="flex space-x-2 pt-2">
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden">
+      <div
+        class="absolute inset-0 bg-cover bg-center"
+        style="background-image: url('https://i.pinimg.com/originals/91/04/6b/91046be3174ab345bc226ea54ab4163b.jpg');" https://readdy.ai/api/search-image?query=elegant%20wedding%20decoration%20scene%20with%20soft%20lighting%2C%20beautiful%20floral%20arrangements%2C%20and%20luxurious%20drapery.%20The%20image%20shows%20a%20dreamy%20wedding%20venue%20with%20pastel%20colors%2C%20crystal%20chandeliers%2C%20and%20romantic%20atmosphere.%20The%20left%20side%20has%20a%20gradient%20fade%20to%20white%20for%20text%20overlay%2C%20while%20the%20right%20side%20shows%20the%20full%20decoration%20details&width=1920&height=1080&seq=1&orientation=landscape
+      ></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-white via-white/50 to-transparent"
+      ></div>
+      <div class="container mx-auto px-4 py-24 md:py-32 relative">
+        <div class="w-full max-w-2xl">
+          <h1
+            class="heading text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6"
+          >
+            Transform Your Special Day Into a Fantasy
+          </h1>
+          <p class="text-lg md:text-xl text-gray-700 mb-8">
+            Exquisite wedding decorations and seamless event management to
+            create unforgettable memories that last a lifetime.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button
+              class="px-6 py-3 bg-primary text-white font-medium hover:bg-opacity-90 transition-colors !rounded-button whitespace-nowrap"
+            >
+              <a href="services.html">Explore Services</a> 
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Services Section -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="heading text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Our Premium Services
+          </h2>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Discover our comprehensive range of wedding decoration and event
+            management services tailored to make your special day perfect.
+          </p>
+        </div>
+        <div class="flex justify-center mb-10">
+          <div class="inline-flex bg-gray-100 p-1 rounded-full">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Service Card 1 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-transform hover:shadow-lg hover:-translate-y-1"
+          >
+            <div class="h-60 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=beautiful%20traditional%20aarathi%20plates%20with%20intricate%20designs%2C%20decorated%20with%20flowers%20and%20candles%20for%20Indian%20wedding%20ceremony.%20The%20plates%20feature%20ornate%20patterns%20and%20are%20arranged%20elegantly%20on%20a%20clean%20neutral%20background&width=600&height=400&seq=2&orientation=landscape"
+                alt="Aarathi Plates"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="heading text-xl font-semibold text-gray-900 mb-2">
+                Aarathi Plates
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Exquisitely designed traditional aarathi plates with intricate
+                patterns and decorations for auspicious ceremonies.
+              </p>
+              <button
+                class="text-primary font-medium flex items-center hover:underline"
+              >
+               
+            </div>
+          </div>
+          <!-- Service Card 2 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-transform hover:shadow-lg hover:-translate-y-1"
+          >
+            <div class="h-60 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=colorful%20and%20intricate%20kolam%20designs%20on%20floor%2C%20traditional%20Indian%20rangoli%20patterns%20made%20with%20colored%20powder%2C%20featuring%20geometric%20and%20floral%20motifs.%20The%20designs%20are%20photographed%20from%20above%20on%20a%20clean%20neutral%20background%20with%20perfect%20lighting&width=600&height=400&seq=3&orientation=landscape"
+                alt="Kolam Designs"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="heading text-xl font-semibold text-gray-900 mb-2">
+                Kolam Designs
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Beautiful and intricate kolam patterns created with colored
+                powders to welcome prosperity and good fortune.
+              </p>
+              <button
+                class="text-primary font-medium flex items-center hover:underline"
+              >
+               
+            </div>
+          </div>
+          <!-- Service Card 3 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-transform hover:shadow-lg hover:-translate-y-1"
+          >
+            <div class="h-60 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=elegant%20wedding%20stage%20decoration%20with%20floral%20arrangements%2C%20fabric%20draping%2C%20and%20soft%20lighting.%20The%20stage%20features%20a%20luxurious%20seating%20area%20for%20the%20couple%20with%20beautiful%20backdrop%20and%20side%20decorations.%20The%20setup%20has%20a%20romantic%20atmosphere%20with%20perfect%20lighting&width=600&height=400&seq=4&orientation=landscape"
+                alt="Stage Decor"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="heading text-xl font-semibold text-gray-900 mb-2">
+                Stage Decor
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Stunning stage decorations with elegant backdrops, floral
+                arrangements, and ambient lighting for your special moments.
+              </p>
+              <button
+                class="text-primary font-medium flex items-center hover:underline"
+              >
+
+            </div>
+          </div>
+          <!-- Service Card 4 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-transform hover:shadow-lg hover:-translate-y-1"
+          >
+            <div class="h-60 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=professional%20wedding%20lighting%20setup%20with%20string%20lights%2C%20chandeliers%2C%20and%20ambient%20mood%20lighting%20creating%20a%20romantic%20atmosphere%20in%20a%20wedding%20venue.%20The%20lighting%20creates%20beautiful%20patterns%20and%20highlights%20the%20venues%20architectural%20features&width=600&height=400&seq=5&orientation=landscape"
+                alt="Lighting"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="heading text-xl font-semibold text-gray-900 mb-2">
+                Lighting & Ambiance
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Create the perfect atmosphere with our professional lighting
+                solutions including chandeliers, string lights, and mood
+                lighting.
+              </p>
+              <button
+                class="text-primary font-medium flex items-center hover:underline"
+              >
+               
+            </div>
+          </div>
+          <!-- Service Card 5 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-transform hover:shadow-lg hover:-translate-y-1"
+          >
+            <div class="h-60 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=wedding%20planner%20organizing%20event%20details%20with%20clipboard%2C%20timeline%20schedule%2C%20and%20decorative%20elements%20on%20a%20desk.%20The%20scene%20shows%20wedding%20planning%20materials%2C%20sample%20invitations%2C%20and%20color%20swatches%20in%20an%20organized%20workspace&width=600&height=400&seq=6&orientation=landscape"
+                alt="Event Planning"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="heading text-xl font-semibold text-gray-900 mb-2">
+                Event Planning
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Comprehensive event planning services from concept to execution,
+                ensuring a seamless and stress-free experience.
+              </p>
+
+               
+            </div>
+          </div>
+          <!-- Service Card 6 -->
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-transform hover:shadow-lg hover:-translate-y-1"
+          >
+            <div class="h-60 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=elegant%20wedding%20catering%20setup%20with%20beautifully%20arranged%20food%20stations%2C%20decorated%20buffet%20tables%20with%20floral%20accents%2C%20and%20professional%20catering%20staff%20preparing%20gourmet%20dishes.%20The%20scene%20shows%20exquisite%20food%20presentation%20with%20perfect%20lighting&width=600&height=400&seq=7&orientation=landscape"
+                alt="Catering"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="heading text-xl font-semibold text-gray-900 mb-2">
+                Catering Services
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Delicious culinary experiences with customized menus,
+                professional service, and beautiful food presentation.
+              </p>
+              <button
+                class="text-primary font-medium flex items-center hover:underline"
+              >
+                
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-12">
+          
+        </div>
+      </div>
+    </section>
+    <!-- Product Gallery Section -->
+    <section class="py-16 md:py-24 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="heading text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Our Collection
+          </h2>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Browse through our extensive collection of wedding decorations and
+            accessories available for rent or purchase.
+          </p>
+        </div>
+        <div class="flex flex-wrap justify-between items-center mb-8">
+          <div class="w-full md:w-auto mb-4 md:mb-0">
+            <div class="inline-flex bg-gray-100 p-1 rounded-full">
+              
+            </div>
+          </div>
+          <div class="w-full md:w-auto flex items-center">
+            
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+        >
+          <!-- Product Card 1 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=elegant%20gold%20and%20red%20traditional%20aarathi%20plate%20with%20intricate%20designs%2C%20decorated%20with%20flowers%20and%20candles%20for%20Indian%20wedding%20ceremony.%20The%20plate%20features%20ornate%20patterns%20and%20is%20photographed%20on%20a%20clean%20neutral%20background%20with%20perfect%20lighting&width=500&height=500&seq=8&orientation=squarish"
+                alt="Traditional Gold Aarathi Plate"
+                class="w-full h-full object-cover object-top transition-transform group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+              >
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-gray-900 mb-1">
+                Traditional Gold Aarathi Plate
+              </h3>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Product Card 2 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=silver%20and%20blue%20elegant%20aarathi%20plate%20with%20intricate%20designs%2C%20decorated%20with%20white%20flowers%20and%20tea%20lights%20for%20Indian%20wedding%20ceremony.%20The%20plate%20features%20ornate%20patterns%20and%20is%20photographed%20on%20a%20clean%20neutral%20background%20with%20perfect%20lighting&width=500&height=500&seq=9&orientation=squarish"
+                alt="Silver Elegance Aarathi Plate"
+                class="w-full h-full object-cover object-top transition-transform group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+              >
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-gray-900 mb-1">
+                Silver Elegance Aarathi Plate
+              </h3>
+              <div class="flex items-center justify-between">
+                <p class="text-primary font-medium"></p>
+                <div class="flex items-center">
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Product Card 3 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=colorful%20and%20intricate%20kolam%20design%20on%20floor%2C%20traditional%20Indian%20rangoli%20pattern%20made%20with%20vibrant%20colored%20powder%2C%20featuring%20geometric%20and%20floral%20motifs.%20The%20design%20is%20photographed%20from%20above%20on%20a%20clean%20neutral%20background%20with%20perfect%20lighting&width=500&height=500&seq=10&orientation=squarish"
+                alt="Floral Bliss Kolam Design"
+                class="w-full h-full object-cover object-top transition-transform group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+              >
+
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-gray-900 mb-1">
+                Floral Bliss Kolam Design
+              </h3>
+              <div class="flex items-center justify-between">
+                <p class="text-primary font-medium"></p>
+                <div class="flex items-center">
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Product Card 4 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=geometric%20and%20intricate%20kolam%20design%20on%20floor%2C%20traditional%20Indian%20rangoli%20pattern%20made%20with%20white%20powder%20on%20dark%20background%2C%20featuring%20symmetrical%20patterns.%20The%20design%20is%20photographed%20from%20above%20with%20perfect%20lighting&width=500&height=500&seq=11&orientation=squarish"
+                alt="Geometric Harmony Kolam"
+                class="w-full h-full object-cover object-top transition-transform group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+              >
+
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-gray-900 mb-1">
+                Geometric Harmony Kolam
+              </h3>
+              <div class="flex items-center justify-between">
+                <p class="text-primary font-medium"></p>
+                <div class="flex items-center">
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Product Card 5 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=copper%20and%20gold%20traditional%20aarathi%20plate%20with%20intricate%20designs%2C%20decorated%20with%20orange%20and%20yellow%20marigold%20flowers%20for%20Indian%20wedding%20ceremony.%20The%20plate%20features%20ornate%20patterns%20and%20is%20photographed%20on%20a%20clean%20neutral%20background%20with%20perfect%20lighting&width=500&height=500&seq=12&orientation=squarish"
+                alt="Copper Marigold Aarathi Plate"
+                class="w-full h-full object-cover object-top transition-transform group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+              >
+
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-gray-900 mb-1">
+                Copper Marigold Aarathi Plate
+              </h3>
+              <div class="flex items-center justify-between">
+                <p class="text-primary font-medium"></p>
+                <div class="flex items-center">
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Product Card 6 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=peacock-themed%20traditional%20aarathi%20plate%20with%20intricate%20designs%20in%20blue%20and%20green%20colors%2C%20decorated%20with%20white%20flowers%20and%20candles%20for%20Indian%20wedding%20ceremony.%20The%20plate%20features%20ornate%20patterns%20and%20is%20photographed%20on%20a%20clean%20neutral%20background%20with%20perfect%20lighting&width=500&height=500&seq=13&orientation=squarish"
+                alt="Peacock Splendor Aarathi Plate"
+                class="w-full h-full object-cover object-top transition-transform group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+              >
+                
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-gray-900 mb-1">
+                Peacock Splendor Aarathi Plate
+              </h3>
+              <div class="flex items-center justify-between">
+                <p class="text-primary font-medium"></p>
+                <div class="flex items-center">
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Product Card 7 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=lotus-themed%20kolam%20design%20on%20floor%2C%20traditional%20Indian%20rangoli%20pattern%20made%20with%20pink%20and%20white%20powder%2C%20featuring%20lotus%20flower%20motifs.%20The%20design%20is%20photographed%20from%20above%20on%20a%20clean%20neutral%20background%20with%20perfect%20lighting&width=500&height=500&seq=14&orientation=squarish"
+                alt="Lotus Serenity Kolam"
+                class="w-full h-full object-cover object-top transition-transform group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+              >
+
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-gray-900 mb-1">
+                Lotus Serenity Kolam
+              </h3>
+              <div class="flex items-center justify-between">
+                <p class="text-primary font-medium"></p>
+                <div class="flex items-center">
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Product Card 8 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=elegant%20crystal%20and%20silver%20aarathi%20plate%20with%20intricate%20designs%2C%20decorated%20with%20white%20roses%20and%20crystal%20tea%20lights%20for%20luxury%20wedding%20ceremony.%20The%20plate%20features%20ornate%20patterns%20and%20is%20photographed%20on%20a%20clean%20neutral%20background%20with%20perfect%20lighting&width=500&height=500&seq=15&orientation=squarish"
+                alt="Crystal Elegance Aarathi Plate"
+                class="w-full h-full object-cover object-top transition-transform group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+              >
+                
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-gray-900 mb-1">
+                Crystal Elegance Aarathi Plate
+              </h3>
+              <div class="flex items-center justify-between">
+                <p class="text-primary font-medium"></p>
+                <div class="flex items-center">
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                  <div
+                    class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary"
+                  >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center mt-12">
+          <nav class="inline-flex rounded-md shadow">
+           
+      </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-16 md:py-24 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="bg-primary bg-opacity-10 rounded-2xl p-8 md:p-12">
+          <div class="max-w-3xl mx-auto text-center">
+            <h2
+              class="heading text-3xl md:text-4xl font-bold text-gray-900 mb-6"
+            >
+              Ready to Create Your Dream Wedding?
+            </h2>
+            <p class="text-lg text-gray-700 mb-8">
+              Book a consultation with our expert team to discuss your vision
+              and how we can bring it to life.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div>
+            <a
+              href="#"
+              class="text-3xl font-['Pacifico'] text-white mb-4 inline-block"
+              >Yadhra</a>
+            <p class="text-gray-400 mb-6">
+              Creating magical moments and unforgettable memories for your
+              special day.
+            </p>
+            
+
+             
+          </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Services</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Aarathi Plates</a
+                >
+              </li>
+              <li>
+                <a
+                  
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Kolam Designs</a
+                >
+              </li>
+              <li>
+                <a
+              
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Stage Decoration</a
+                >
+              </li>
+              <li>
+                <a
+                
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Lighting & Ambiance</a
+                >
+              </li>
+              <li>
+                <a
+              
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Event Planning</a
+                >
+              </li>
+              <li>
+                <a
+            
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Catering Services</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div><br>
+            <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start">
+                <div
+                  class="w-5 h-5 flex items-center justify-center text-gray-400 mt-1 mr-3"
+                >
+                  <i class="ri-map-pin-line"></i>
+                </div>
+                <span>Virudhunagar,India</span>
+              </li>
+              <li class="flex items-start">
+                <div
+                  class="w-5 h-5 flex items-center justify-center text-gray-400 mt-1 mr-3"
+                >
+                  <i class="ri-phone-line"></i>
+                </div>
+                <span class="text-gray-400">8056719542</span>
+              </li>
+              <li class="flex items-start">
+                <div
+                  class="w-5 h-5 flex items-center justify-center text-gray-400 mt-1 mr-3"
+                >
+                  <i class="ri-mail-line"></i>
+                </div>
+                <span>yadhraofficial@gmail.com</span>
+              </li>
+            </ul>
+            <div class="flex">
+              
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8">
+          
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- Login Modal (Hidden by Default) -->
+    <div
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"
+      id="login-modal"
+    >
+      <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative">
+        <button
+          class="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+          id="close-login-modal"
+        >
+          <i class="ri-close-line ri-lg"></i>
+        </button>
+        <div class="text-center mb-6">
+          <h3 class="font-['Pacifico'] text-3xl text-primary mb-2">
+            Yadhra Events
+          </h3>
+          <p class="text-gray-600">Sign in to your account</p>
+        </div>
+        <form>
+          <div class="mb-4">
+            
+            </div>
+          </div>
+          <div class="mb-6">
+            <div class="flex justify-between mb-2">
+              <label for="password" class="block text-gray-700">Password</label>
+              <div
+                class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+              >
+                <i class="ri-lock-line"></i>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center mb-6">
+            <label class="custom-checkbox">
+              <input type="checkbox" />
+              <span class="checkmark"></span>
+            </label>
+            <span class="text-gray-700">Remember me</span>
+          </div>
+          <button
+            type="submit"
+            class="w-full py-2 bg-primary text-white rounded-lg hover:bg-opacity-90 transition-colors mb-4 !rounded-button whitespace-nowrap"
+          >
+            Sign In
+          </button>
+          <div class="relative flex items-center justify-center mb-6">
+            <div class="border-t border-gray-300 absolute w-full"></div>
+            <span class="bg-white px-4 relative text-gray-500 text-sm"
+              >Or continue with</span
+            >
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <button
+              type="button"
+              class="flex items-center justify-center py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors !rounded-button whitespace-nowrap"
+            >
+          </div>
+          <div class="text-center mt-6">
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- Scripts -->
+    <script id="mobile-menu-script">
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileMenuButton.addEventListener("click", function () {
+          mobileMenu.classList.toggle("hidden");
+        });
+      });
+    </script>
+    <script id="login-modal-script">
+      document.addEventListener("DOMContentLoaded", function () {
+        const loginButtons = Array.from(
+          document.getElementsByTagName("button"),
+        ).filter((button) => button.textContent.trim() === "Log In");
+        const loginModal = document.getElementById("login-modal");
+        const closeLoginModal = document.getElementById("close-login-modal");
+
+        function showLoginModal() {
+          loginModal.classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+        }
+
+        function hideLoginModal() {
+          loginModal.classList.add("hidden");
+          document.body.style.overflow = "";
+        }
+
+        loginButtons.forEach((button) => {
+          button.addEventListener("click", showLoginModal);
+        });
+
+        closeLoginModal.addEventListener("click", hideLoginModal);
+
+        loginModal.addEventListener("click", function (e) {
+          if (e.target === loginModal) {
+            hideLoginModal();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
